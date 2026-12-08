@@ -14,3 +14,7 @@ __pycache__/
 # Jupyter y herramientas de testing
 .ipynb_ch11eckpoints/
 .pytest_cache/
+
+#tests
+
+tests/
