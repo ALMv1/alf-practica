@@ -167,7 +167,3 @@ def main():
 
     else:
         mostrar_errores_exit()
-
-
-if __name__ == "__main__":
-    main()
