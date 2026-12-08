@@ -1,5 +1,12 @@
 import sys
-import validar
+from validar import (
+    validar_entrada,
+    obtener_cadena_tiempo,
+    obtener_cadena_coordenada,
+    validar_telefono,
+    validar_nif,
+    validar_tiempo
+)
 
 def mostrar_errores_exit():
     """
