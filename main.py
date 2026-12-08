@@ -12,7 +12,7 @@ from validar import (
 """
 Precondición: Ninguna.
 Efecto: Muestra por pantalla el uso correcto del programa y finaliza la ejecución con código 1.
-Resultado: None.
+Resultado: Ninguno.
 """
 def mostrar_errores_exit():
 
@@ -61,7 +61,7 @@ def opcion_normaliza(fichero, f1=2, f2=3):
     """
     Precondición: fichero es una ruta válida; f1 y f2 son enteros entre 1 y 3.
     Efecto: Imprime los registros válidos normalizados separados por ' ; '.
-    Resultado: None.
+    Resultado: Ninguno.
     """
     entradas = leer_entradas(fichero)
     for datos in entradas:
@@ -74,7 +74,7 @@ def opcion_telefono(fichero, telefono_buscado):
     """
     Precondición: fichero es una ruta válida y telefono_buscado tiene formato XXX-XXX-XXX.
     Efecto: Muestra las líneas originales cuyo teléfono coincide con el buscado.
-    Resultado: None.
+    Resultado: Ninguno.
     """
     tel_norm = validar_telefono(telefono_buscado)
     if tel_norm is None:
@@ -90,7 +90,7 @@ def opcion_nif(fichero, nif_buscado):
     """
     Precondición: fichero es una ruta válida y nif_buscado es un NIF/NIE válido.
     Efecto: Muestra las líneas originales cuyo NIF coincide con el buscado.
-    Resultado: None.
+    Resultado: Ninguno.
     """
     nif_norm = validar_nif(nif_buscado)
     if nif_norm is None:
@@ -106,7 +106,7 @@ def opcion_intervalo(fichero, desde_raw, hasta_raw):
     """
     Precondición: fichero es válido; desde_raw y hasta_raw son fechas válidas (desde <= hasta).
     Efecto: Muestra las líneas originales ocurridas dentro del intervalo cerrado.
-    Resultado: None.
+    Resultado: Ninguno.
     """
     d_dict = validar_tiempo(desde_raw)
     h_dict = validar_tiempo(hasta_raw)
@@ -131,7 +131,7 @@ def main():
     """
     Precondición: Argumentos recibidos en sys.argv.
     Efecto: Valida la sintaxis de invocación y ejecuta la opción seleccionada.
-    Resultado: None (termina con exit(1) ante cualquier error de argumentos).
+    Resultado: Ninguno (termina con exit(1) ante cualquier error de argumentos).
     """
     if len(sys.argv) < 3:
         mostrar_errores_exit()
