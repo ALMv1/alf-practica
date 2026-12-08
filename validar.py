@@ -16,7 +16,7 @@ PATRON_TELEFONO = re.compile(r"(\d{3})-(\d{3})-(\d{3})")
 PATRON_NIF = re.compile(r"(\d{8}|[XYZ]\d{7})-([A-Z])")
 
 PATRON_TIEMPO_1 = re.compile(r"(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})")
-PATRON_TIEMPO_2 = re.compile(r"(?i)([a-zA-Z]+)\s+([1-9]\d?),\s+([1-9]\d{0,3})\s+([1-9]\d?):(\d{2})\s+(AM|PM)")
+PATRON_TIEMPO_2 = re.compile(r"(?i)([a-z]+)\s+([1-9]\d?),\s+([1-9]\d{0,3})\s+([1-9]\d?):(\d{2})\s+(AM|PM)")
 PATRON_TIEMPO_3 = re.compile(r"(\d{2}):(\d{2}):(\d{2})\s+(\d{2})/(\d{2})/(\d{4})")
 
 PATRON_GEOGRAFICO_1 = re.compile(r"([+-]?(?:0|[1-9]\d*)\.\d+)\s*,\s*([+-]?(?:0|[1-9]\d*)\.\d+)")
@@ -67,7 +67,7 @@ def esHoraCorrecta(hora, minuto, segundo):
 
 def letraDNI(dni):
     """
-    Precondición: dni es un número entero no negativo de 8 cifras.
+    Precondición: dni es un número entero entre 0 y 99999999 (DNI o NIE convertido a número).
     Efecto: Calcula el resto módulo 23 para obtener la letra de control oficial.
     Resultado: Carácter correspondiente en LETRAS_DNI.
     """
@@ -189,8 +189,8 @@ def validar_tiempo(tiempo):
 def sexagesimal_a_decimal(grados, minutos, segundos, orientacion):
     """
     Precondición: grados y minutos son enteros >= 0; segundos es float >= 0; orientacion es 'N', 'S', 'E' o 'W'.
-    Efecto: Comprueba que minutos y segundos estén en [0, 60) y convierte la coordenada a grados decimales.
-    Resultado: Valor float con signo según la orientación, o None si los minutos/segundos son inválidos.
+    Efecto: Comprueba que grados <= 180 y que minutos y segundos estén en [0, 60), y convierte la coordenada a grados decimales.
+    Resultado: Valor float con signo según la orientación, o None si algún componente está fuera de rango.
     """
     if grados > 180 or minutos >= 60 or segundos >= 60:
         return None
@@ -292,7 +292,7 @@ def obtener_cadena_coordenada(c, formato):
     if formato == 1:
         return f"{lat}, {lon}"
 
-    elif formato == 2:
+    elif formato == 2 or formato == 3:
         g_lat, m_lat, s_lat = decimal_a_sexagesimal(lat)
         if lat >= 0:
             o_lat = 'N'
@@ -305,21 +305,8 @@ def obtener_cadena_coordenada(c, formato):
         else:
             o_lon = 'W'
 
-        return f'{g_lat}° {m_lat}\' {s_lat:.4f}" {o_lat}, {g_lon}° {m_lon}\' {s_lon:.4f}" {o_lon}'
-
-    elif formato == 3:
-        g_lat, m_lat, s_lat = decimal_a_sexagesimal(lat)
-        if lat >= 0:
-            o_lat = 'N'
-        else:
-            o_lat = 'S'
-
-        g_lon, m_lon, s_lon = decimal_a_sexagesimal(lon)
-        if lon >= 0:
-            o_lon = 'E'
-        else:
-            o_lon = 'W'
-
+        if formato == 2:
+            return f'{g_lat}° {m_lat}\' {s_lat:.4f}" {o_lat}, {g_lon}° {m_lon}\' {s_lon:.4f}" {o_lon}'
         return f"{g_lat:03d}{m_lat:02d}{s_lat:07.4f}{o_lat}{g_lon:03d}{m_lon:02d}{s_lon:07.4f}{o_lon}"
 
     return ""

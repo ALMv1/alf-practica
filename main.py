@@ -1,13 +1,12 @@
 import sys
 import validar
 
-
-"""
-Precondición: Ninguna.
-Efecto: Muestra por pantalla el uso correcto del programa y finaliza la ejecución con código 1.
-Resultado: Ninguno.
-"""
 def mostrar_errores_exit():
+    """
+    Precondición: Ninguna.
+    Efecto: Muestra por pantalla el uso correcto del programa y finaliza la ejecución con código 1.
+    Resultado: Ninguno.
+    """
 
     print("Error de sintaxis al invocar.")
     print("Formato esperado:")
@@ -50,7 +49,7 @@ def leer_entradas(fichero):
     return entradas
 
 
-def opcion_normaliza(fichero, f1=2, f2=3):
+def opcion_normaliza(fichero, f1, f2):
     """
     Precondición: fichero es una ruta válida; f1 y f2 son enteros entre 1 y 3.
     Efecto: Imprime los registros válidos normalizados separados por ' ; '.
@@ -160,3 +159,6 @@ def main():
 
     else:
         mostrar_errores_exit()
+
+
+main()
