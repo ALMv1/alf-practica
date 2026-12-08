@@ -1,12 +1,5 @@
 import sys
-from validar import (
-    validar_entrada,
-    obtener_cadena_tiempo,
-    obtener_cadena_coordenada,
-    validar_telefono,
-    validar_nif,
-    validar_tiempo
-)
+import validar
 
 
 """
