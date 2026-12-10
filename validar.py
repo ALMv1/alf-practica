@@ -13,6 +13,8 @@ NOMBRES_MESES = [
 ]
 
 PATRON_TELEFONO = re.compile(r"(\d{3})-(\d{3})-(\d{3})")
+
+
 PATRON_NIF = re.compile(r"(\d{8}|[XYZ]\d{7})-([A-Z])")
 
 PATRON_TIEMPO_1 = re.compile(r"(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})")
@@ -23,7 +25,7 @@ PATRON_GEOGRAFICO_1 = re.compile(r"([+-]?(?:0|[1-9]\d*)\.\d+)\s*,\s*([+-]?(?:0|[
 PATRON_GEOGRAFICO_2 = re.compile(r"""((?:0|[1-9]\d*))°\s*((?:0|[1-9]\d*))'\s*((?:0|[1-9]\d*)\.\d{4})"\s*([NS])\s*,\s*((?:0|[1-9]\d*))°\s*((?:0|[1-9]\d*))'\s*((?:0|[1-9]\d*)\.\d{4})"\s*([EW])""")
 PATRON_GEOGRAFICO_3 = re.compile(r"(\d{3})(\d{2})(\d{2}\.\d{4})([NS])(\d{3})(\d{2})(\d{2}\.\d{4})([EW])")
 
-PATRON_PRECIO = re.compile(r"((?:0|[1-9]\d*)(?:\.\d+)?)([€$])")
+PATRON_PRECIO = re.compile(r"(0|[1-9]\d*)(\.\d+)?([€$])")
 
 
 def esBisiesto(anyo):
